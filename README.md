@@ -33,3 +33,14 @@
 安装 [飞牛官方 fnpack](https://developer.fnnas.com/docs/cli/fnpack/) 后，在仓库根目录运行 `./build.sh`。也可以用 `FNPACK_BIN=/path/to/fnpack ./build.sh` 指定工具路径。
 
 脚本会下载并校验固定版本的 Tailscale Linux amd64 静态包，在临时目录替换 `tailscale/app/server/` 的占位文件。未签名的 x86 调试包输出到 `dist/`，当前文件名为 `tailscale-2.0.0-x86.fpk`。
+
+## GitHub Actions 和 Release
+
+只有推送版本标签才会触发 Actions。发布前，在仓库的 **Settings → Secrets and variables → Actions** 中添加 `FNOS_SIGNING_KEY` 和 `FNOS_SIGNING_CERT`，值分别为飞牛开发者私钥和证书的文件内容。
+
+推送与 `tailscale/manifest` 版本一致的标签后，Actions 会签名并将 `.fpk` 附到 GitHub Release。例如，应用版本 `2.0.0` 对应标签 `v2.0.0`。
+
+```bash
+git tag v2.0.0
+git push origin v2.0.0
+```

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if (( $# == 0 )); then
+    set -- --nosign
+fi
+
 project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 app_version=$(sed -n 's/^version=//p' "$project_dir/tailscale/manifest")
 core_version=1.104.7
@@ -40,7 +44,7 @@ chmod +x "$stage/tailscale/cmd/"* "$stage/tailscale/app/ui/index.cgi"
 
 (
     cd -- "$stage"
-    "$fnpack_bin" build --directory tailscale --nosign
+    "$fnpack_bin" build --directory tailscale "$@"
 )
 if [[ ! -s "$stage/tailscale.fpk" ]]; then
     printf '%s\n' 'fnpack 没有生成 tailscale.fpk。' >&2
