@@ -1,7 +1,8 @@
 # tailscale-fnos
 1. 说明
 - 适配: Tailcale for fnOS UI
-- 版本: 1.94.2
+- fnOS 包版本: 2.0.0
+- Tailscale 内核版本: 1.104.7（[官方 Linux amd64 静态包](https://pkgs.tailscale.com/stable/tailscale_1.104.7_amd64.tgz)）
 - 日期: 2026-03-11
 - 描述: 基于官方tailscale/tailscaled文件打包和设计UI适配飞牛fnOS上运行
   
