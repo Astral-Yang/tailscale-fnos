@@ -7,6 +7,7 @@ TS_STATE_DIR="${TRIM_PKGVAR}/tailscale-state"
 TS_SOCKET="${TRIM_PKGVAR}/tailscaled.sock"
 
 TS_BIN="${TRIM_APPDEST}/server/tailscale"
+TS_WEB_BIN="${TRIM_APPDEST}/server/tailscale-web"
 TSD_BIN="${TRIM_APPDEST}/server/tailscaled"
 
 LOG_MAX_SIZE=1048576  # 1MB
@@ -106,10 +107,13 @@ start_process() {
 	
     # 设置 www-data 为 operator，允许非 root 操作，同时两个更改就需要root
     "${TS_BIN}" --socket="${TS_SOCKET}" set --operator=www-data 2>/dev/null || true
+    if ! chgrp www-data "${LOG_FILE}" || ! chmod g+w "${LOG_FILE}"; then
+        log_msg "WARNING: Web UI cannot append to the Tailscale log."
+    fi
 
     # 写路径配置供 index.cgi 读取
     cat > "${TRIM_PKGVAR}/tailscale_env" << EOF
-TS_BIN=${TS_BIN}
+TS_BIN=${TS_WEB_BIN}
 TS_SOCKET=${TS_SOCKET}
 TS_LOG_FILE=${LOG_FILE}
 CONF_DIR=${TRIM_PKGVAR}

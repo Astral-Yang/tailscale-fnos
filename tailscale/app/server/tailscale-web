@@ -1,0 +1,16 @@
+#!/bin/bash
+
+cli="${0%/*}/tailscale"
+
+if [[ ${1:-} == --socket=/* && ${2:-} == up ]]; then
+    socket="${1#--socket=}"
+
+    # CGI closes its pipe after responding. Keep CLI warnings and errors writable.
+    # Keep argv[0] consistent with the CGI's process match when canceling an up.
+    if { exec 3>>"${socket%/*}/tailscale.log"; } 2>/dev/null; then
+        exec -a "$0" "$cli" "$@" >&3 2>&1 3>&-
+    fi
+    exec -a "$0" "$cli" "$@" >/dev/null 2>&1
+fi
+
+exec "$cli" "$@"
