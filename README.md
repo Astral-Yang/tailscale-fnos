@@ -5,7 +5,7 @@
 - Tailscale 内核版本: 1.104.7（[官方 Linux amd64 静态包](https://pkgs.tailscale.com/stable/tailscale_1.104.7_amd64.tgz)）
 - 日期: 2026-03-11
 - 描述: 基于官方tailscale/tailscaled文件打包和设计UI适配飞牛fnOS上运行
-  
+
 2. UI功能:
 - 概述：展示运行状态信息，实时流量图
 - 连接：支持apikey和web认证登陆，设备名、子路由和出口节点设置
@@ -28,6 +28,8 @@
 </div>
 <img src="images/4.jpg" alt="ping测试" width="300" />
 
+## 打包
 
+安装 [飞牛官方 fnpack](https://developer.fnnas.com/docs/cli/fnpack/) 后，在仓库根目录运行 `./build.sh`。也可以用 `FNPACK_BIN=/path/to/fnpack ./build.sh` 指定工具路径。
 
-  
+脚本会下载并校验固定版本的 Tailscale Linux amd64 静态包，在临时目录替换 `tailscale/app/server/` 的占位文件。未签名的 x86 调试包输出到 `dist/`，当前文件名为 `tailscale-2.0.0-x86.fpk`。
