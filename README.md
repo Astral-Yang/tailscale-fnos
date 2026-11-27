@@ -36,9 +36,9 @@
 
 ## GitHub Actions 和 Release
 
-只有推送版本标签才会触发 Actions。发布前，在仓库的 **Settings → Secrets and variables → Actions** 中添加 `FNOS_SIGNING_KEY` 和 `FNOS_SIGNING_CERT`，值分别为飞牛开发者私钥和证书的文件内容。
+只有推送版本标签才会触发 Actions。签名可选。在仓库的 **Settings → Secrets and variables → Actions** 中同时配置 `FNOS_SIGNING_KEY`（飞牛开发者私钥）和 `FNOS_SIGNING_CERT`（飞牛开发者证书）时生成签名包。缺少任一项时生成未签名包。
 
-推送与 `tailscale/manifest` 版本一致的标签后，Actions 会签名并将 `.fpk` 附到 GitHub Release。例如，应用版本 `2.0.1` 对应标签 `v2.0.1`。
+推送与 `tailscale/manifest` 版本一致的标签后，Actions 会将生成的 `.fpk` 附到 GitHub Release。例如，应用版本 `2.0.1` 对应标签 `v2.0.1`。
 
 ```bash
 git tag v2.0.1

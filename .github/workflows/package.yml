@@ -32,14 +32,15 @@ jobs:
           chmod +x "$fnpack_bin"
           echo "FNPACK_BIN=$fnpack_bin" >> "$GITHUB_ENV"
 
-      - name: Build signed release package
+      - name: Build release package
         env:
           FNOS_SIGNING_KEY: ${{ secrets.FNOS_SIGNING_KEY }}
           FNOS_SIGNING_CERT: ${{ secrets.FNOS_SIGNING_CERT }}
         run: |
           if [[ -z "$FNOS_SIGNING_KEY" || -z "$FNOS_SIGNING_CERT" ]]; then
-            echo "::error::Set FNOS_SIGNING_KEY and FNOS_SIGNING_CERT to publish a signed package."
-            exit 1
+            echo "::notice::Signing credentials are incomplete. Building an unsigned package."
+            unset FNOS_SIGNING_KEY FNOS_SIGNING_CERT
+            exec ./build.sh --nosign
           fi
           umask 077
           printf '%s\n' "$FNOS_SIGNING_KEY" > "$RUNNER_TEMP/developer.key"
