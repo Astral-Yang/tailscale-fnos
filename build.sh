@@ -7,8 +7,8 @@ fi
 
 project_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 app_version=$(sed -n 's/^version=//p' "$project_dir/tailscale/manifest")
-core_version=1.104.7
-core_sha256=e56693ff74a64f2591b7e819c280635a100aae1ddfb0ef058fcd052b7cd8d16c
+core_version=1.106.4
+core_sha256=b2ed0c7b6109669d690ceef57e9112a0fc24f45c5cafacdc2ae999a91d1050f1
 archive_dir="tailscale_${core_version}_amd64"
 
 if ! fnpack_bin=$(command -v "${FNPACK_BIN:-fnpack}"); then

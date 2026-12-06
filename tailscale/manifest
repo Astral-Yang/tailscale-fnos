@@ -1,5 +1,5 @@
 appname=tailscale
-version=2.0.3
+version=2.0.5
 display_name=Tailscale
 desc="""<p><strong>Tailscale VPN 客户端</strong>，支持自定义控制服务器（兼容 Headscale）</p>
 <p>支持子网路由、出口节点选择、实时流量监控、ping节点测试及多设备管理，力求展现所有功能</p>"""
@@ -12,4 +12,4 @@ distributor_url=https://github.com/
 ctl_stop=true
 desktop_uidir=ui
 desktop_applaunchname=tailscale.Application
-changelog=Save and restore Web connection settings
+changelog=Upgrade bundled Tailscale core to 1.106.4
